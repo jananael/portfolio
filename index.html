@@ -53,7 +53,7 @@ figcaption b{display:block;font-size:18px}
 .tile .win,.tile .phone{display:block;flex:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .tile .phone{width:62%;margin:0 auto}
 .tile .win{width:128%}
-.t1{background:#6b1e22;color:#fff}.t2{background:#0d4a3b;color:#fff;height:425px}.t2 .win{width:150%}.t3{background:#ffd3e8;color:#0a1d2c;height:345px}
+.t1{background:#6b1e22;color:#fff}.t2{background:#0d4a3b;color:#fff;height:425px}.t2 .win{width:112%}.t3{background:#ffd3e8;color:#0a1d2c;height:345px}
 .tile:hover .win,.tile:hover .phone{transform:translateY(-12px)}
 .tile:focus-visible{outline-offset:-6px}
 @keyframes rise{from{transform:translateY(60px)}}
@@ -91,6 +91,9 @@ figcaption b{display:block;font-size:18px}
 .alm{overflow:hidden}
 .flip{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:64px}
 .flip .win{order:2;border-radius:14px 0 0 14px;margin-right:calc(min(-5vw,(1180px - 100vw)/2))}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
+.trio img{width:100%;border-radius:16px}
+.trio figcaption{font-weight:700;font-size:18px}
 .app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 64px;align-items:center;margin-top:72px;padding-top:56px;border-top:1px solid var(--line)}
 .ph .phone img{aspect-ratio:269/585;object-fit:cover;object-position:top}
 .ph .phone:nth-child(even){transform:translateY(26px)}
@@ -133,7 +136,7 @@ dialog .btn{justify-content:center;font-family:inherit;background:none;cursor:po
 dialog .btn.on{background:var(--ink)}
 @media(max-width:860px){
  .hero .txt,.two,.shots,.app,.split{grid-template-columns:minmax(0,1fr)}
- .tile{height:300px}.t2{height:335px}.t3{height:275px}.tile .phone{width:84%}.tile .win{width:200%}.t2 .win{width:210%}
+ .tile{height:300px}.t2{height:335px}.t3{height:275px}.tile .phone{width:84%}.tile .win{width:200%}.t2 .win{width:150%}
  .flip{gap:36px}.flip .win{order:0}
  .wide .pts{grid-template-columns:repeat(2,minmax(0,1fr))}
  .thread{display:none}.why{margin-top:44px}
@@ -144,12 +147,13 @@ dialog .btn.on{background:var(--ink)}
  .cols,.why{grid-template-columns:minmax(0,1fr);gap:28px}
 }
 @media(max-width:600px){
+ .trio{grid-template-columns:minmax(0,1fr);margin-top:40px}
  body{font-size:16px}
  nav{gap:0 22px}nav b{flex-basis:100%;margin:0}
  .tiles{grid-template-columns:minmax(0,1fr);gap:0;margin:0 -20px}
  .tile,.t2,.t3{height:auto;min-height:168px;border-radius:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:22px 0 0 20px}
  .tile .phone{width:112px;height:146px;border-width:4px;border-bottom:0;border-radius:18px 18px 0 0;margin:0 auto}.tile .phone img{border-radius:14px 14px 0 0}
- .tile .win,.t2 .win{width:150%;height:146px;border-radius:10px 0 0 0}
+ .t2 .win{width:100%}.tile .win{height:146px;border-radius:10px 0 0 0}
  .nums{gap:14px}.nums dd{font-size:14px}
  .tabs{width:100%}.tabs button{flex:1;padding:0 6px}
  .duo .win{width:100%}.duo .phone{width:27%;border-width:4px;border-radius:16px}.duo .phone img{border-radius:11px}
@@ -172,7 +176,7 @@ dialog .btn.on{background:var(--ink)}
  </div>
  <div class="tiles">
   <a class="tile t1" href="#tarf"><span><b>Tarf Al-Khayt</b>Municipal requests, made traceable</span><span class="phone"><img src="images/p-tarf-mobile.jpg" alt=""></span></a>
-  <a class="tile t2" href="#almedad"><span><b>Almedad Annateq</b>Arabic and Quran learning for families</span><span class="win"><img src="images/p-alm-home.jpg" alt=""></span></a>
+  <a class="tile t2" href="#almedad"><span><b>Almedad Annateq</b>Arabic and Quran learning for families</span><span class="win"><img src="images/p-alm-kids.jpg" alt=""></span></a>
   <a class="tile t3" href="#codeher"><span><b>CodeHer booth</b>An interactive look at stuttering</span><span class="win"><img src="images/p-codeher-voice.jpg" alt=""></span></a>
  </div>
 </div></header>
@@ -213,12 +217,17 @@ dialog .btn.on{background:var(--ink)}
   <p class="lead">A live Arabic and English platform where children and their families learn Arabic and the Quran.</p><div class="links"><a class="btn on" href="https://almedadannateq.com/">Open the site</a><a class="btn" href="https://github.com/jananael/almedad-hub-showcase">Showcase</a></div></div>
  </div>
  <div class="shots flip">
-  <div class="win"><img src="images/p-alm-games.jpg" alt="Educational games page on the Almedad Annateq platform"></div>
+  <div class="win"><img src="images/p-alm-home.jpg" alt="Almedad Annateq home page with two children reading and writing Arabic"></div>
   <ul class="pts">
    <li><b>Educational games</b>I co-developed seven React games for letters, words, sentences, and Quran.</li>
    <li><b>Course pages</b>I co-develop the pages where learners follow lessons and track their progress.</li>
    <li><b>Built with</b>React Native (Expo), React, TypeScript, and Vite.</li>
   </ul>
+ </div>
+ <div class="trio">
+  <figure><img src="images/p-alm-play.jpg" alt="Cards for the Letter Challenge, Word Builder, Sound Hunt, and Talking City games"><figcaption>Short learning games</figcaption></figure>
+  <figure><img src="images/p-alm-voice.jpg" alt="Voice recitation card that marks each word as it is read"><figcaption>Recitation by voice</figcaption></figure>
+  <figure><img src="images/p-alm-parents.jpg" alt="Weekly report card for parents with a small chart"><figcaption>Weekly reports for parents</figcaption></figure>
  </div>
  <div class="app">
   <div><h3 style="font-size:26px">The Quran app</h3><p style="margin-top:10px">I designed the UI/UX in Figma, from sign-up to reading, listening, and repeating verses to memorize them. The app is published on Google Play.</p>
