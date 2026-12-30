@@ -53,7 +53,7 @@ figcaption b{display:block;font-size:18px}
 .tile .win,.tile .phone{display:block;flex:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .tile .phone{width:62%;margin:0 auto}
 .tile .win{width:128%}
-.t1{background:#6b1e22;color:#fff}.t2{background:#0d4a3b;color:#fff;height:425px}.t2 .win{width:112%}.t3{background:#ffd3e8;color:#0a1d2c;height:345px}
+.t1{background:#6b1e22;color:#fff}.t2{background:#0d4a3b;color:#fff;height:425px}.t2 .win{width:112%}.t3{background:#dbe2ea;color:#161f36;height:345px}.t3 .win{width:165%}
 .tile:hover .win,.tile:hover .phone{transform:translateY(-12px)}
 .tile:focus-visible{outline-offset:-6px}
 @keyframes rise{from{transform:translateY(60px)}}
@@ -109,6 +109,11 @@ figcaption b{display:block;font-size:18px}
 .stack{position:relative;padding-bottom:17%}
 .stack .win+.win{position:absolute;width:56%;right:-2%;bottom:0}
 
+.mas{background:#dbe2ea;color:#161f36;--c:#161f36;--line:#b4c0cf}
+.mboard{position:relative;margin-bottom:76px}
+.mpair{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:56px;align-items:start}
+.mpair .pts{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px;margin-bottom:44px}
+.mpair .card{width:100%;border-radius:16px;box-shadow:0 24px 50px -18px rgba(0,0,0,.42)}
 .more{--line:#d3d6dc;background:#f0f1f4}
 .rows{margin-top:36px}
 .rows article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) 120px;gap:8px 40px;padding:26px 0;border-top:1px solid var(--line);align-items:start}
@@ -147,6 +152,7 @@ dialog .btn.on{background:var(--ink)}
  .cols,.why{grid-template-columns:minmax(0,1fr);gap:28px}
 }
 @media(max-width:600px){
+ .mpair,.mpair .pts{grid-template-columns:minmax(0,1fr)}.mpair .pts{gap:14px}.mboard{margin-bottom:48px}
  .trio{grid-template-columns:minmax(0,1fr);margin-top:40px}
  body{font-size:16px}
  nav{gap:0 22px}nav b{flex-basis:100%;margin:0}
@@ -175,13 +181,38 @@ dialog .btn.on{background:var(--ink)}
   <div class="links"><a class="btn on" href="#work">See my work</a><a class="btn" href="mailto:jananael2019@gmail.com" data-mail>Email me</a></div></div>
  </div>
  <div class="tiles">
+  <a class="tile t3" href="#masar"><span><b>Masar</b>Every job application, from saved to offer</span><span class="win"><img src="images/p-masar-board.jpg" alt=""></span></a>
   <a class="tile t1" href="#tarf"><span><b>Tarf Al-Khayt</b>Municipal requests, made traceable</span><span class="phone"><img src="images/p-tarf-mobile.jpg" alt=""></span></a>
   <a class="tile t2" href="#almedad"><span><b>Almedad Annateq</b>Arabic and Quran learning for families</span><span class="win"><img src="images/p-alm-kids.jpg" alt=""></span></a>
-  <a class="tile t3" href="#codeher"><span><b>CodeHer booth</b>An interactive look at stuttering</span><span class="win"><img src="images/p-codeher-voice.jpg" alt=""></span></a>
  </div>
 </div></header>
 
 <main id="work">
+<section class="band mas" id="masar"><div class="in">
+ <div class="two">
+  <div><h2>Masar</h2><p class="meta">Job and internship application tracker, 2026</p>
+  <p class="lead">A full stack app for finding internships and remote jobs, and following each application from saved to offer.</p>
+  <div class="links"><a class="btn on" href="https://masar-jana.netlify.app">Open the site</a><a class="btn" href="https://github.com/jananael/masar">View the code</a></div></div>
+  <p>You need a free account to look inside. The first load can take about a minute while the server wakes up.</p>
+ </div>
+ <div class="wide">
+  <div class="duo mboard"><div class="win"><img src="images/p-masar-board.jpg" alt="Masar applications board with sample applications in five columns: Saved, Applied, Interview, Offer, Rejected"></div><div class="phone"><img src="images/p-masar-mobile.jpg" alt="Masar overview on a phone"></div></div>
+ </div>
+ <div class="mpair">
+  <div>
+  <ul class="pts">
+   <li><b>Application board</b>Drag an application between five stages, with undo, notes, deadlines, and a history of changes.</li>
+   <li><b>Job search and statistics</b>Finds remote jobs by country through the Himalayas API, and shows response rate and close deadlines.</li>
+   <li><b>API and database</b>FastAPI and PostgreSQL, with 68 automated backend tests.</li>
+   <li><b>Account security</b>Argon2 password hashing, HttpOnly session cookies, and limits on login attempts.</li>
+  </ul>
+  <figure><div class="win"><img src="images/p-masar-overview.jpg" alt="Masar overview in dark mode with totals, response rate, and close deadlines"></div><figcaption><b>Overview</b>Totals, response rate, and what needs attention next, here in dark mode.</figcaption></figure>
+  </div>
+  <figure><img class="card" src="images/p-masar-details.jpg" alt="Details of one application with its status, notes, and status history"><figcaption><b>One application</b>Its status, notes, and full history.</figcaption></figure>
+ </div>
+ <p class="meta" style="margin-top:36px">React, TypeScript, Vite, TanStack Query, Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL. Built with help from Claude Code.</p>
+</div></section>
+
 <section class="band tarf" id="tarf"><div class="in">
  <div class="two">
   <div><h2>Tarf Al-Khayt</h2><p class="meta">Municipal services platform, prototype, team of three, 2026</p>
@@ -298,7 +329,7 @@ dialog .btn.on{background:var(--ink)}
 <section class="band abt" id="about"><div class="in">
  <h2>About me</h2>
  <div class="cols">
-  <div><h3>Skills</h3><ul><li><b>Languages:</b> Python, JavaScript, TypeScript, Java, SQL, C, C++</li><li><b>Backend:</b> FastAPI, Flask, REST APIs, pytest</li><li><b>Frontend:</b> React, Next.js, React Native, HTML, CSS</li><li><b>Tools:</b> Git, GitHub, Vercel, Render, Figma</li></ul></div>
+  <div><h3>Skills</h3><ul><li><b>Languages:</b> Python, JavaScript, TypeScript, Java, SQL, C, C++</li><li><b>Backend:</b> FastAPI, Flask, REST APIs, PostgreSQL, SQLAlchemy, pytest</li><li><b>Frontend:</b> React, Next.js, React Native, HTML, CSS</li><li><b>Tools:</b> Git, GitHub, Vercel, Netlify, Render, Figma</li></ul></div>
   <div><h3>Education and community</h3><ul><li><b>Birzeit University:</b> B.Sc. in Computer Science, expected 2028</li><li><b>Quantum Computing Community:</b> designed its complete visual identity and organized full events</li><li><b>CodeHer and Computer Science Community:</b> organized full events</li></ul></div>
  </div>
 </div></section>
