@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jana Hijaz portfolio</title>
+<meta name="description" content="Portfolio of Jana Hijaz, full stack developer and Computer Science student at Birzeit University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#15161a;--soft:#55575f;--sun:#17181d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Schibsted Grotesk","Segoe UI",Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,66px)}
+h2{font-size:clamp(32px,4vw,50px)}
+h3{font-size:19px;line-height:1.3}
+.band{padding:clamp(56px,7vw,104px) max(5vw,20px)}
+.in{max-width:1180px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;font-weight:500}
+nav b{margin-right:auto;font-size:19px;font-weight:800}
+nav a{text-decoration:none;padding:10px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;border:2px solid var(--c,var(--ink));color:var(--c,var(--ink));font-weight:700;font-size:16px;text-decoration:none;transition:opacity .15s}
+.btn.on{background:var(--c,var(--ink));color:var(--on,#fff)}
+.btn:hover{opacity:.8}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+.win{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -18px rgba(0,0,0,.42)}
+.win::before{content:"";display:block;height:26px;background:radial-gradient(circle at 18px 13px,#ff6b5e 4.5px,#0000 5px),radial-gradient(circle at 34px 13px,#f6bd3b 4.5px,#0000 5px),radial-gradient(circle at 50px 13px,#4fc15a 4.5px,#0000 5px),#eceef1}
+.win img{width:100%}
+.phone{border:7px solid #17181c;border-radius:28px;overflow:hidden;background:#17181c;box-shadow:0 24px 44px -16px rgba(0,0,0,.5)}
+.phone img{width:100%;border-radius:20px}
+.meta{font-weight:500;margin-top:12px}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;margin-top:18px;max-width:58ch}
+.pts{padding:0;list-style:none;display:grid;gap:14px}
+.pts li{padding-top:14px;border-top:1px solid var(--line)}
+.pts b{display:block}
+figcaption{margin-top:14px;font-size:16px;line-height:1.45}
+figcaption b{display:block;font-size:18px}
+
+.hero{background:var(--sun);padding-top:22px;padding-bottom:0;overflow:hidden}
+.hero .txt{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 56px;align-items:end;padding:clamp(32px,3.6vw,52px) 0 clamp(32px,3vw,44px)}
+.hero h1{font-size:clamp(42px,5.3vw,70px);line-height:.98;letter-spacing:-.035em}
+.hero .lead{margin-top:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:end}
+.tile{display:flex;flex-direction:column;gap:26px;height:380px;padding:24px 24px 0;border-radius:20px 20px 0 0;overflow:hidden;text-decoration:none;line-height:1.35;transition:height .3s cubic-bezier(.2,.8,.2,1);animation:rise .7s cubic-bezier(.2,.8,.2,1)}
+.tile b{display:block;font-size:22px;letter-spacing:-.01em}
+.tile .win,.tile .phone{display:block;flex:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.tile .phone{width:62%;margin:0 auto}
+.tile .win{width:128%}
+.t1{background:#6b1e22;color:#fff}.t2{background:#0d4a3b;color:#fff;height:425px}.t2 .win{width:150%}.t3{background:#ffd3e8;color:#0a1d2c;height:345px}
+.tile:hover .win,.tile:hover .phone{transform:translateY(-12px)}
+.tile:focus-visible{outline-offset:-6px}
+@keyframes rise{from{transform:translateY(60px)}}
+
+.sky{background:#050a1f;color:#e9f1ff;--c:#8fd8f5;--on:#050a1f;--line:#26345e}
+.wide{margin-top:52px}
+.wide .pts{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 72px;align-items:end}
+.shots{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:44px;margin-top:52px;align-items:center}
+
+.tarf{background:#f7f0e5;color:#34231f;--c:#6b1e22;--line:#dccdb8}
+.tarf h2{color:#6b1e22}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.nums div{border-top:3px solid #6b1e22;padding-top:12px}
+.nums dt{font-size:clamp(38px,4.4vw,56px);font-weight:800;line-height:1;color:#6b1e22;letter-spacing:-.03em}
+.nums dd{margin-top:8px;font-size:16px;line-height:1.35}
+.stage{background:#6b1e22;color:#fff;border-radius:24px;margin-top:56px;padding:clamp(18px,3vw,36px) clamp(16px,4.6vw,60px) 0;overflow:hidden}
+.tabs{display:none;gap:6px;width:fit-content;max-width:100%;padding:6px;border-radius:14px;background:#4e1215}
+.js .tabs{display:flex}
+.tabs button{font:700 16px/1 "Schibsted Grotesk","Segoe UI",Arial,sans-serif;color:#fff;background:none;border:0;border-radius:10px;min-height:44px;padding:0 20px;cursor:pointer}
+.tabs button:hover{background:#6b1e22}
+.tabs button[aria-selected=true]{background:#fff;color:#6b1e22}
+.tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pane{position:relative;padding-top:18px}
+.js .pane:not(.on){display:none}
+.pane>p{font-size:clamp(17px,1.6vw,20px);line-height:1.4;max-width:60ch;margin-bottom:26px}
+.pane .win{border-radius:12px 12px 0 0;aspect-ratio:16/9.6}
+.duo .win{width:86%}
+.duo .phone{position:absolute;width:21%;right:0;bottom:-6%}
+.thread{display:block;width:100%;height:auto;margin-top:52px;overflow:visible}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:14px}
+.why p{margin-top:6px}
+
+.alm{background:#0d4a3b;color:#f0f7ee;--c:#f3cf73;--on:#0d3529;--line:#2e6b5a}
+.alm{overflow:hidden}
+.flip{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:64px}
+.flip .win{order:2;border-radius:14px 0 0 14px;margin-right:calc(min(-5vw,(1180px - 100vw)/2))}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 64px;align-items:center;margin-top:72px;padding-top:56px;border-top:1px solid var(--line)}
+.ph .phone img{aspect-ratio:269/585;object-fit:cover;object-position:top}
+.ph .phone:nth-child(even){transform:translateY(26px)}
+.ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+
+.her{background:#ffe3f1;color:#0a1d2c;--c:#0a1d2c;--line:#f3b4d3}
+.her h2{color:#c4006f}
+.her{overflow:hidden;padding-bottom:28px}
+.wave{display:block;width:200vw;max-width:none;height:110px;margin:48px 0 0 calc(50% - 50vw);animation:flow 9s linear infinite paused}
+.her:hover .wave{animation-play-state:running}
+@keyframes flow{to{transform:translateX(-50%)}}
+.split{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.25fr);gap:40px 64px;align-items:center}
+.stack{position:relative;padding-bottom:17%}
+.stack .win+.win{position:absolute;width:56%;right:-2%;bottom:0}
+
+.more{--line:#d3d6dc;background:#f0f1f4}
+.rows{margin-top:36px}
+.rows article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) 120px;gap:8px 40px;padding:26px 0;border-top:1px solid var(--line);align-items:start}
+.rows p{color:var(--soft)}
+.rows article>a{font-weight:700;text-underline-offset:4px;padding:2px 0}
+.st{font-weight:500;color:var(--soft)}
+.sm{font-size:16px;font-weight:500;margin-top:4px}
+
+.des{background:#e6f3e4;color:#143619}
+.abt{--line:#dfe1e6}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;margin-top:40px}
+.cols ul{padding:0;list-style:none;margin-top:12px;display:grid;gap:10px}
+.cols li{color:var(--soft)}
+.cols li b{color:var(--ink)}
+footer{background:var(--sun)}
+.hero,footer{color:#fff;--c:#fff;--on:#17181d}
+footer .big{font-size:clamp(20px,2.6vw,30px);font-weight:700;margin-top:18px;display:inline-block;overflow-wrap:anywhere;text-underline-offset:6px}
+
+dialog{border:0;border-radius:18px;padding:28px;width:min(420px,calc(100vw - 32px));color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(10,11,15,.65)}
+dialog h2{font-size:28px}
+dialog p{margin-top:8px;overflow-wrap:anywhere}
+dialog .acts{display:grid;gap:10px;margin-top:22px}
+dialog .btn{justify-content:center;font-family:inherit;background:none;cursor:pointer}
+dialog .btn.on{background:var(--ink)}
+@media(max-width:860px){
+ .hero .txt,.two,.shots,.app,.split{grid-template-columns:minmax(0,1fr)}
+ .tile{height:300px}.t2{height:335px}.t3{height:275px}.tile .phone{width:84%}.tile .win{width:200%}.t2 .win{width:210%}
+ .flip{gap:36px}.flip .win{order:0}
+ .wide .pts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .thread{display:none}.why{margin-top:44px}
+ .why>div{position:relative;padding-left:32px}
+ .why>div::before{content:"";position:absolute;left:0;top:5px;width:15px;height:15px;border-radius:50%;background:#6b1e22}
+ .why>div:not(:last-child)::after{content:"";position:absolute;left:6px;top:12px;bottom:-34px;width:3px;background:#6b1e22}
+ .rows article{grid-template-columns:minmax(0,1fr)}
+ .cols,.why{grid-template-columns:minmax(0,1fr);gap:28px}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ nav{gap:0 22px}nav b{flex-basis:100%;margin:0}
+ .tiles{grid-template-columns:minmax(0,1fr);gap:0;margin:0 -20px}
+ .tile,.t2,.t3{height:auto;min-height:168px;border-radius:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:22px 0 0 20px}
+ .tile .phone{width:112px;height:146px;border-width:4px;border-bottom:0;border-radius:18px 18px 0 0;margin:0 auto}.tile .phone img{border-radius:14px 14px 0 0}
+ .tile .win,.t2 .win{width:150%;height:146px;border-radius:10px 0 0 0}
+ .nums{gap:14px}.nums dd{font-size:14px}
+ .tabs{width:100%}.tabs button{flex:1;padding:0 6px}
+ .duo .win{width:100%}.duo .phone{width:27%;border-width:4px;border-radius:16px}.duo .phone img{border-radius:11px}
+ .ph{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wide .pts{grid-template-columns:minmax(0,1fr);gap:14px}
+ .wave{width:400vw;height:80px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.tile,.tile *{transition:none}.tile,.wave{animation:none}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<header class="band hero"><div class="in">
+ <nav aria-label="Main"><b>Jana Hijaz</b><a href="#work">Work</a><a href="#about">About</a><a href="https://github.com/jananael">GitHub</a><a href="#contact">Contact</a></nav>
+ <div class="txt">
+  <h1>I build web apps, from the API to the interface.</h1>
+  <div><p class="lead">I'm Jana, a full stack developer and third-year Computer Science student at Birzeit University in Palestine. I work with Python, React, and TypeScript.</p>
+  <div class="links"><a class="btn on" href="#work">See my work</a><a class="btn" href="mailto:jananael2019@gmail.com" data-mail>Email me</a></div></div>
+ </div>
+ <div class="tiles">
+  <a class="tile t1" href="#tarf"><span><b>Tarf Al-Khayt</b>Municipal requests, made traceable</span><span class="phone"><img src="images/p-tarf-mobile.jpg" alt=""></span></a>
+  <a class="tile t2" href="#almedad"><span><b>Almedad Annateq</b>Arabic and Quran learning for families</span><span class="win"><img src="images/p-alm-home.jpg" alt=""></span></a>
+  <a class="tile t3" href="#codeher"><span><b>CodeHer booth</b>An interactive look at stuttering</span><span class="win"><img src="images/p-codeher-voice.jpg" alt=""></span></a>
+ </div>
+</div></header>
+
+<main id="work">
+<section class="band tarf" id="tarf"><div class="in">
+ <div class="two">
+  <div><h2>Tarf Al-Khayt</h2><p class="meta">Municipal services platform, prototype, team of three, 2026</p>
+  <p class="lead">Citizens and managers can always see who is responsible for a request, where it is, and why it stopped.</p>
+  <div class="links"><a class="btn on" href="https://taraf-al-khait.netlify.app/">Open the platform</a><a class="btn" href="https://github.com/jananael/tarf-al-khayt-showcase">Showcase</a><a class="btn" href="https://github.com/jananael/tarf-al-khayt-simulator">Simulator code</a></div></div>
+  <dl class="nums">
+   <div><dt>6</dt><dd>winning teams from 43 ideas at MUNIVERSE, and we were one</dd></div>
+   <div><dt>26</dt><dd>municipal services, each with its own route</dd></div>
+   <div><dt>3</dt><dd>portals: citizen, employee, and manager</dd></div>
+  </dl>
+ </div>
+ <div class="stage" id="portals">
+  <div class="tabs" role="tablist" aria-label="Choose a portal">
+   <button role="tab" id="t-m" aria-controls="p-m" aria-selected="true">Manager</button>
+   <button role="tab" id="t-e" aria-controls="p-e" aria-selected="false" tabindex="-1">Employee</button>
+   <button role="tab" id="t-c" aria-controls="p-c" aria-selected="false" tabindex="-1">Citizen</button>
+  </div>
+  <div class="pane" role="tabpanel" id="p-m" aria-labelledby="t-m"><p>Sees every late request, who is holding it, and how each department is doing.</p><div class="win"><img src="images/p-tarf-manager.jpg" alt="Manager dashboard in Arabic with totals, late requests, and department charts"></div></div>
+  <div class="pane" role="tabpanel" id="p-e" aria-labelledby="t-e"><p>Completes a step, or pauses it with a written reason that everyone can read.</p><div class="win"><img src="images/p-tarf-employee.jpg" alt="Employee page for completing or pausing a request"></div></div>
+  <div class="pane duo" role="tabpanel" id="p-c" aria-labelledby="t-c"><p>Follows a request step by step, on a computer or a phone.</p><div class="win"><img src="images/p-tarf-tracking.jpg" alt="Request tracking page with steps across departments"></div><div class="phone"><img src="images/p-tarf-mobile.jpg" alt="Citizen home page on a phone"></div></div>
+ </div>
+ <svg class="thread" viewBox="0 0 1180 92" aria-hidden="true"><path d="M10 46C110 -14 160 96 250 58S350 20 413 46S560 100 640 52S750 14 816 46S960 98 1010 50S960 2 950 44S1080 92 1176 22" fill="none" stroke="#6b1e22" stroke-width="3.5" stroke-linecap="round"/><circle cx="10" cy="46" r="9" fill="#6b1e22"/><circle cx="413" cy="46" r="9" fill="#6b1e22"/><circle cx="816" cy="46" r="9" fill="#6b1e22"/></svg>
+ <div class="why">
+  <div><h3>How we started</h3><p>A human-centered design process, based on interviews with staff at Ramallah and Al-Bireh municipalities.</p></div>
+  <div><h3>What I did</h3><p>I shared the idea, design, coding, and pitch with my team, and built a simulator that explains the platform in 9 short steps.</p></div>
+  <div><h3>After the hackathon</h3><p>The project was shown to representatives of 26 local authorities and joined the Smart Palestine 2026 forum.</p></div>
+ </div>
+</div></section>
+
+<section class="band alm" id="almedad"><div class="in">
+ <div class="two">
+  <div><h2>Almedad Annateq</h2><p class="meta">Front-end developer, 2025 to present</p>
+  <p class="lead">A live Arabic and English platform where children and their families learn Arabic and the Quran.</p><div class="links"><a class="btn on" href="https://almedadannateq.com/">Open the site</a><a class="btn" href="https://github.com/jananael/almedad-hub-showcase">Showcase</a></div></div>
+ </div>
+ <div class="shots flip">
+  <div class="win"><img src="images/p-alm-games.jpg" alt="Educational games page on the Almedad Annateq platform"></div>
+  <ul class="pts">
+   <li><b>Educational games</b>I co-developed seven React games for letters, words, sentences, and Quran.</li>
+   <li><b>Course pages</b>I co-develop the pages where learners follow lessons and track their progress.</li>
+   <li><b>Built with</b>React Native (Expo), React, TypeScript, and Vite.</li>
+  </ul>
+ </div>
+ <div class="app">
+  <div><h3 style="font-size:26px">The Quran app</h3><p style="margin-top:10px">I designed the UI/UX in Figma, from sign-up to reading, listening, and repeating verses to memorize them. The app is published on Google Play.</p>
+  <div class="links"><a class="btn" href="https://play.google.com/store/apps/details?id=com.almedad.annateq_quran">View on Google Play</a></div></div>
+  <div class="ph">
+   <div class="phone"><img src="images/quran-1-welcome.png" alt="Quran app welcome screen"></div>
+   <div class="phone"><img src="images/quran-2-signup.png" alt="Quran app sign-up screen"></div>
+   <div class="phone"><img src="images/quran-3-reader.png" alt="Quran app reading screen"></div>
+   <div class="phone"><img src="images/quran-4-repeat.png" alt="Quran app repeat screen"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band her" id="codeher"><div class="in split">
+ <div><h2>CodeHer awareness booth</h2><p class="meta">International Stuttering Awareness Day, 2026</p>
+  <p class="lead">An interactive site I built for the CodeHer club's booth, so visitors can feel what stuttering is like and learn how to listen.</p>
+  <ul class="pts" style="margin-top:26px">
+   <li><b>Live voice simulation</b>Changes the visitor's own voice as they read a sentence aloud.</li>
+   <li><b>Quiz and patience game</b>Two short stations about common myths and good listening.</li>
+   <li><b>Works offline</b>Runs in Arabic and English, even without internet.</li>
+  </ul>
+  <div class="links"><a class="btn on" href="https://codeher-booth.netlify.app">Open the site</a><a class="btn" href="https://github.com/jananael/codeher-stutter-booth">View the code</a></div></div>
+ <div class="stack">
+  <div class="win"><img src="images/p-codeher-voice.jpg" alt="CodeHer voice simulation page titled Try speaking"></div>
+  <div class="win"><img src="images/p-codeher-quiz.jpg" alt="CodeHer fact or myth quiz question"></div>
+ </div>
+</div><svg class="wave" viewBox="0 0 3200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 103.1L20 103.9L40 103.5L60 102.0L80 99.3L100 95.6L120 90.9L140 85.5L160 79.6L180 73.3L200 66.9L220 60.5L240 54.5L260 49.0L280 44.1L300 39.9L320 36.7L340 34.3L360 32.9L380 32.5L400 32.8L420 34.0L440 35.8L460 38.1L480 40.8L500 43.8L520 46.9L540 49.9L560 52.8L580 55.5L600 57.8L620 59.8L640 61.5L660 62.8L680 63.7L700 64.3L720 64.7L740 64.8L760 64.8L780 64.7L800 64.6L820 64.5L840 64.4L860 64.2L880 64.1L900 64.0L920 63.8L940 63.5L960 63.0L980 62.3L1000 61.4L1020 60.1L1040 58.6L1060 56.7L1080 54.5L1100 52.1L1120 49.6L1140 46.9L1160 44.2L1180 41.7L1200 39.5L1220 37.6L1240 36.3L1260 35.7L1280 35.8L1300 36.7L1320 38.5L1340 41.1L1360 44.6L1380 49.0L1400 53.9L1420 59.5L1440 65.4L1460 71.6L1480 77.7L1500 83.6L1520 89.1L1540 93.9L1560 98.0L1580 101.1L1600 103.1L1620 103.9L1640 103.5L1660 102.0L1680 99.3L1700 95.6L1720 90.9L1740 85.5L1760 79.6L1780 73.3L1800 66.9L1820 60.5L1840 54.5L1860 49.0L1880 44.1L1900 39.9L1920 36.7L1940 34.3L1960 32.9L1980 32.5L2000 32.8L2020 34.0L2040 35.8L2060 38.1L2080 40.8L2100 43.8L2120 46.9L2140 49.9L2160 52.8L2180 55.5L2200 57.8L2220 59.8L2240 61.5L2260 62.8L2280 63.7L2300 64.3L2320 64.7L2340 64.8L2360 64.8L2380 64.7L2400 64.6L2420 64.5L2440 64.4L2460 64.2L2480 64.1L2500 64.0L2520 63.8L2540 63.5L2560 63.0L2580 62.3L2600 61.4L2620 60.1L2640 58.6L2660 56.7L2680 54.5L2700 52.1L2720 49.6L2740 46.9L2760 44.2L2780 41.7L2800 39.5L2820 37.6L2840 36.3L2860 35.7L2880 35.8L2900 36.7L2920 38.5L2940 41.1L2960 44.6L2980 49.0L3000 53.9L3020 59.5L3040 65.4L3060 71.6L3080 77.7L3100 83.6L3120 89.1L3140 93.9L3160 98.0L3180 101.1L3200 103.1" stroke="#f7a6cd" stroke-width="4" fill="none"/><path d="M0 60.0L20 64.8L40 70.0L60 75.5L80 81.1L100 86.6L120 91.7L140 96.4L160 100.3L180 103.3L200 105.1L220 105.8L240 105.2L260 103.3L280 100.0L300 95.5L320 89.9L340 83.3L360 76.0L380 68.1L400 60.0L420 51.9L440 44.0L460 36.7L480 30.1L500 24.5L520 20.0L540 16.7L560 14.8L580 14.2L600 14.9L620 16.7L640 19.7L660 23.6L680 28.3L700 33.4L720 38.9L740 44.5L760 50.0L780 55.2L800 60.0L820 64.2L840 67.7L860 70.5L880 72.6L900 73.9L920 74.5L940 74.6L960 74.1L980 73.2L1000 72.1L1020 70.7L1040 69.2L1060 67.7L1080 66.3L1100 64.9L1120 63.7L1140 62.7L1160 61.7L1180 60.8L1200 60.0L1220 59.2L1240 58.3L1260 57.3L1280 56.3L1300 55.1L1320 53.7L1340 52.3L1360 50.8L1380 49.3L1400 47.9L1420 46.8L1440 45.9L1460 45.4L1480 45.5L1500 46.1L1520 47.4L1540 49.5L1560 52.3L1580 55.8L1600 60.0L1620 64.8L1640 70.0L1660 75.5L1680 81.1L1700 86.6L1720 91.7L1740 96.4L1760 100.3L1780 103.3L1800 105.1L1820 105.8L1840 105.2L1860 103.3L1880 100.0L1900 95.5L1920 89.9L1940 83.3L1960 76.0L1980 68.1L2000 60.0L2020 51.9L2040 44.0L2060 36.7L2080 30.1L2100 24.5L2120 20.0L2140 16.7L2160 14.8L2180 14.2L2200 14.9L2220 16.7L2240 19.7L2260 23.6L2280 28.3L2300 33.4L2320 38.9L2340 44.5L2360 50.0L2380 55.2L2400 60.0L2420 64.2L2440 67.7L2460 70.5L2480 72.6L2500 73.9L2520 74.5L2540 74.6L2560 74.1L2580 73.2L2600 72.1L2620 70.7L2640 69.2L2660 67.7L2680 66.3L2700 64.9L2720 63.7L2740 62.7L2760 61.7L2780 60.8L2800 60.0L2820 59.2L2840 58.3L2860 57.3L2880 56.3L2900 55.1L2920 53.7L2940 52.3L2960 50.8L2980 49.3L3000 47.9L3020 46.8L3040 45.9L3060 45.4L3080 45.5L3100 46.1L3120 47.4L3140 49.5L3160 52.3L3180 55.8L3200 60.0" stroke="#ff0092" stroke-width="5" fill="none"/></svg>
+</section>
+
+<section class="band sky" id="skytrace"><div class="in">
+ <div class="two">
+  <div><h2>SKYTRACE</h2><p class="meta">NASA Space Apps Challenge, team project, 2026</p>
+  <p class="lead">A web app that shows how the sky changes, using real images from NASA's SPHEREx space telescope.</p><div class="links"><a class="btn on" href="https://skytrace-puce.vercel.app">Open the site</a><a class="btn" href="https://github.com/jananael/Planet-X-and-SPHEREx">View the code</a></div></div>
+ </div>
+ <div class="wide">
+  <div class="win"><img src="images/p-sky.jpg" alt="SKYTRACE home page with the Earth and the title The Sky Is Never Still"></div>
+  <ul class="pts">
+   <li><b>Backend and APIs</b>I wrote most of the FastAPI backend, which finds NASA images for any place in the sky.</li>
+   <li><b>Reliability</b>Search keeps working when the NASA archive is down, by serving the last complete result.</li>
+   <li><b>Testing and deployment</b>About 100 automated backend tests, with the API on Render and the site on Vercel.</li>
+   <li><b>Interface</b>Explorer features in React, such as the sky map and image comparison.</li>
+  </ul>
+ </div>
+ <p class="meta" style="margin-top:36px">Python, FastAPI, Next.js, React, TypeScript, pytest</p>
+</div></section>
+
+<section class="band des"><div class="in app" style="margin-top:0;padding-top:0;border:0">
+ <div><h2 style="font-size:clamp(28px,3.2vw,40px)">Arabic learning app</h2><p class="meta">Figma design concept</p><p style="margin-top:14px">An Arabic interface for learning letters and words, inspired by the idea of an existing English app. It has a lesson map, listening exercises, points, and a duck mascot.</p></div>
+ <div class="ph">
+  <div class="phone"><img src="images/app-1-intro.png" alt="Introduction screen with a duck"></div>
+  <div class="phone"><img src="images/app-2-home.png" alt="App home screen"></div>
+  <div class="phone"><img src="images/app-3-lessons.png" alt="Lesson map"></div>
+  <div class="phone"><img src="images/app-4-profile.png" alt="Profile and progress"></div>
+ </div>
+</div></section>
+
+<section class="band more"><div class="in">
+ <h2>More code</h2>
+ <div class="rows">
+  <article><div><h3>Agency Management System</h3><p class="sm">Java, JavaFX</p></div><p>A desktop app for customers, vehicles, reservations, and maintenance. I wrote its AVL tree, queue, and stack from scratch.</p><a href="https://github.com/jananael/Agency-Management-System">View the code</a></article>
+  <article><div><h3>RAG question-answering API</h3><p class="sm">Python, Flask, ChromaDB</p></div><p>Answers questions about an uploaded text file with a language model that runs locally.</p><a href="https://github.com/jananael/GenAI-RAG-W">View the code</a></article>
+  <article><div><h3>Library database</h3><p class="sm">SQL</p></div><p>A complete database project for a library. </p><span class="st">In progress</span></article>
+ </div>
+</div></section>
+
+</main>
+
+<section class="band abt" id="about"><div class="in">
+ <h2>About me</h2>
+ <div class="cols">
+  <div><h3>Skills</h3><ul><li><b>Languages:</b> Python, JavaScript, TypeScript, Java, SQL, C, C++</li><li><b>Backend:</b> FastAPI, Flask, REST APIs, pytest</li><li><b>Frontend:</b> React, Next.js, React Native, HTML, CSS</li><li><b>Tools:</b> Git, GitHub, Vercel, Render, Figma</li></ul></div>
+  <div><h3>Education and community</h3><ul><li><b>Birzeit University:</b> B.Sc. in Computer Science, expected 2028</li><li><b>Quantum Computing Community:</b> designed its complete visual identity and organized full events</li><li><b>CodeHer and Computer Science Community:</b> organized full events</li></ul></div>
+ </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="in">
+ <h2>Let's work together</h2>
+ <p class="lead">I'm looking for a remote full stack opportunity.</p>
+ <a class="big" href="mailto:jananael2019@gmail.com" data-mail>jananael2019@gmail.com</a>
+ <div class="links"><a class="btn on" href="https://github.com/jananael">GitHub</a><a class="btn" href="https://www.linkedin.com/in/jana-hijaz-4068a4386">LinkedIn</a></div>
+</div></footer>
+<dialog id="mail" aria-labelledby="mail-t">
+ <h2 id="mail-t">Email me</h2>
+ <p>jananael2019@gmail.com</p>
+ <div class="acts">
+  <a class="btn on" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jananael2019@gmail.com" target="_blank" rel="noopener">Write in Gmail</a>
+  <a class="btn" href="mailto:jananael2019@gmail.com">Open my email app</a>
+  <button class="btn" type="button" id="copy" aria-live="polite">Copy the address</button>
+  <button class="btn" type="button" id="shut" style="border-color:transparent">Close</button>
+ </div>
+</dialog>
+<script>
+(function(){
+ var d=document.getElementById('mail'),c=document.getElementById('copy');
+ if(!d.showModal)return;
+ document.querySelectorAll('[data-mail]').forEach(function(a){
+  a.addEventListener('click',function(e){e.preventDefault();c.textContent='Copy the address';d.showModal()});
+ });
+ document.getElementById('shut').addEventListener('click',function(){d.close()});
+ d.addEventListener('click',function(e){if(e.target===d)d.close()});
+ c.addEventListener('click',function(){
+  var ok=function(){c.textContent='Copied'},no=function(){c.textContent='Select the address above to copy it'};
+  if(navigator.clipboard)navigator.clipboard.writeText('jananael2019@gmail.com').then(ok,no);else no();
+ });
+})();
+(function(){
+ var tabs=[].slice.call(document.querySelectorAll('#portals [role=tab]'));
+ function pick(t,focus){
+  tabs.forEach(function(x){
+   var on=x===t;
+   x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+   document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',on);
+  });
+  if(focus)t.focus();
+ }
+ tabs.forEach(function(t,i){
+  t.addEventListener('click',function(){pick(t)});
+  t.addEventListener('keydown',function(e){
+   var n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+   if(n===undefined)return;
+   e.preventDefault();pick(tabs[(n+tabs.length)%tabs.length],true);
+  });
+ });
+ pick(tabs[0]);
+})();
+</script>
+</body>
+</html>
